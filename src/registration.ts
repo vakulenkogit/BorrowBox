@@ -25,5 +25,11 @@ export function validateRegistration(data: RegistrationData): string[] {
         errors.push("Пароль повинен містити щонайменше 8 символів");
     }
 
+    if (!data.confirmPassword) {
+        errors.push("Підтвердіть пароль");
+    } else if (data.password !== data.confirmPassword) {
+        errors.push("Паролі не збігаються");
+    }
+
     return errors;
 }
